@@ -84,7 +84,7 @@ export const themes: ThemeEntry[] = [
   {
     slug: 'carmilla',
     name: 'Carmilla',
-    version: '1.7.0',
+    version: '1.8.0',
     tagline: {
       pt: 'calor de cripta para noites de código',
       en: 'crypt warmth for nights of code',
@@ -96,7 +96,7 @@ export const themes: ThemeEntry[] = [
     cardSummary: { pt: 'Texto creme e três variantes: vinho rosado, violeta e azul-ardósia. Compare as cores no editor.', en: 'Cream text and three variants: rosé wine, violet and slate blue. Compare their editor colours.' },
     repo: 'https://github.com/Muowl/carmilla',
     icon: '/themes/carmilla/icon.png',
-    download: '/themes/carmilla/carmilla-1.7.0.vsix',
+    download: '/themes/carmilla/carmilla-1.8.0.vsix',
     marketplace: 'https://marketplace.visualstudio.com/items?itemName=muowl.carmilla',
     openVsx: 'https://open-vsx.org/extension/muowl/carmilla',
     tokenCount: tokens('base').length,

@@ -89,8 +89,8 @@ export const projects: ProjectEntry[] = [
         en: 'The TOML palette defines shared colours and per-variant overrides. Generation produces the themes and code preview; tests check generated files, contrast and grammar behaviour.',
       },
       result: {
-        pt: 'Carmilla, Amethyst e Moonstone reunidos na versão 1.7.0, com a mesma linguagem de sintaxe e superfícies próprias. A vitrine permite comparar as três variantes.',
-        en: 'Carmilla, Amethyst and Moonstone in version 1.7.0, sharing a syntax language with distinct surfaces. The showcase lets visitors compare all three variants.',
+        pt: 'Carmilla, Amethyst e Moonstone reunidos na versão 1.8.0, com a mesma linguagem de sintaxe e superfícies próprias. A vitrine permite comparar as três variantes.',
+        en: 'Carmilla, Amethyst and Moonstone in version 1.8.0, sharing a syntax language with distinct surfaces. The showcase lets visitors compare all three variants.',
       },
     },
   },

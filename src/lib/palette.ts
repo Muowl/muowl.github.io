@@ -165,32 +165,32 @@ const TOKEN_ROLES: Record<string, { pt: string; en: string }> = {
     en: 'keywords, storage — <code>const, let, class, if, return</code>',
   },
   wisteria: {
-    pt: 'instâncias — <code>this, super, null</code>',
-    en: 'language instances — <code>this, super, null</code>',
+    pt: 'instâncias — <code>this, self, super, null</code>',
+    en: 'language instances — <code>this, self, super, null</code>',
   },
   verdigris: {
-    pt: 'classes, tipos, suporte',
-    en: 'classes, types, support',
+    pt: 'classes, tipos, namespaces, lifetimes',
+    en: 'classes, types, namespaces, lifetimes',
   },
   absinthe: {
-    pt: 'funções, métodos',
-    en: 'functions, methods',
+    pt: 'funções, métodos, macros',
+    en: 'functions, methods, macros',
   },
   champagne: {
     pt: 'strings, template literals',
     en: 'strings, template literals',
   },
   'peach-velvet': {
-    pt: 'números, booleanos',
-    en: 'numbers, booleans',
+    pt: 'números, booleanos, escapes, decoradores',
+    en: 'numbers, booleans, escapes, decorators',
   },
   pomegranate: {
     pt: 'erros, deleções, alertas',
     en: 'errors, deletions, alerts',
   },
   'ash-mauve': {
-    pt: 'comentários',
-    en: 'comments',
+    pt: 'comentários, docstrings',
+    en: 'comments, docstrings',
   },
   pearl: {
     pt: 'texto principal, foreground',
