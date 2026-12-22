@@ -1,66 +1,42 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { langPaths } from '../../../i18n/paths';
-import { useTranslations, getLangFromUrl, type Lang } from '../../../i18n/ui';
+import { useTranslations, getLangFromUrl, localePath, type Lang } from '../../../i18n/ui';
 
 export const getStaticPaths = langPaths;
 
 const lang: Lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Bio e interesses declarados pelo autor.
-const bio =
+// Página do publisher, não de uma pessoa: o domínio verificado no Marketplace não
+// pode trazer dados pessoais (nome, e-mail, perfis, currículo).
+const intro =
   lang === 'pt'
     ? [
-        'Sou <strong>Felipe Lazzarini</strong>, desenvolvedor full stack. Trabalho com software para negócios desde 2020, no frontend e no backend.',
-        'Nos projetos pessoais, estudo engenharia de software e design de interfaces. Crio temas de editor para trabalhar com paletas, cores de sintaxe e contraste. Vesperveil, Cinder e Carmilla estão reunidos neste site, com links para os repositórios.',
-        'Também estou estudando LLMs. Quero entender como funcionam e experimentar seu uso em tarefas de desenvolvimento de software.',
+        '<strong>muowl</strong> é o publisher de um conjunto de temas de cores para o Visual Studio Code, disponíveis no VS Code Marketplace e no Open VSX.',
+        'Cada tema parte de uma paleta própria, guardada em um arquivo de dados. Os arquivos da extensão são gerados a partir dela, com verificações automáticas de contraste. O código e o histórico de versões ficam em repositórios públicos.',
+        'Este site apresenta as paletas, mostra os temas em exemplos de código e explica como instalar e usar cada extensão.',
       ]
     : [
-        'I’m <strong>Felipe Lazzarini</strong>, a full stack developer. I’ve been building software for businesses since 2020, working on both frontend and backend.',
-        'In my personal projects, I study software engineering and interface design. I create editor themes to work with palettes, syntax colours and contrast. This site brings together Vesperveil, Cinder and Carmilla, with links to their repositories.',
-        'I’m also studying LLMs. I want to understand how they work and try using them for software development tasks.',
+        '<strong>muowl</strong> is the publisher of a set of colour themes for Visual Studio Code, available on the VS Code Marketplace and Open VSX.',
+        'Each theme starts from its own palette, stored in a data file. The extension files are generated from it, with automated contrast checks. The code and version history live in public repositories.',
+        'This site presents the palettes, shows the themes on code samples and explains how to install and use each extension.',
       ];
 
-const stack = {
-  frontend: ['TypeScript', 'React', 'Next.js', 'Astro'],
-  backend: ['PHP', 'Laravel', 'Node.js', 'WordPress'],
-  data: ['MySQL', 'PostgreSQL', 'SQLite'],
-  also: ['Python', 'Java', 'C#'],
-};
-
-const stackLabels: Record<string, { pt: string; en: string }> = {
-  frontend: { pt: 'Frontend', en: 'Frontend' },
-  backend: { pt: 'Backend', en: 'Backend' },
-  data: { pt: 'Dados', en: 'Data' },
-  also: { pt: 'Também', en: 'Also' },
-};
-
 const links = [
-  { label: 'GitHub', href: 'https://github.com/Muowl', text: 'github.com/Muowl' },
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/felipe-lazzarini-4829513b4',
-    text: 'felipe-lazzarini',
-  },
-  {
-    label: 'E-mail',
-    href: 'mailto:felipe.cunha@archbyte.com.br',
-    text: 'felipe.cunha@archbyte.com.br',
-  },
   {
     label: 'VS Code Marketplace',
     href: 'https://marketplace.visualstudio.com/publishers/muowl',
     text: 'marketplace/muowl',
   },
+  { label: 'Open VSX', href: 'https://open-vsx.org/namespace/muowl', text: 'open-vsx/muowl' },
+  { label: 'GitHub', href: 'https://github.com/Muowl', text: 'github.com/Muowl' },
 ];
-
-const openTo = lang === 'pt' ? 'Aberto a oportunidades' : 'Open to opportunities';
 ---
 
 <Base
   title={`${t('about.title')} — muowl`}
-  description={bio[0].replace(/<[^>]+>/g, '')}
+  description={intro[0].replace(/<[^>]+>/g, '')}
 >
   <div class="wrap">
     <div class="section-head">
@@ -70,26 +46,12 @@ const openTo = lang === 'pt' ? 'Aberto a oportunidades' : 'Open to opportunities
 
     <div class="about-grid">
       <div class="prose">
-        {bio.map((para) => <p set:html={para} />)}
-        <p class="open-to"><span class="pip" aria-hidden="true"></span>{openTo}</p>
+        {intro.map((para) => <p set:html={para} />)}
+        <a class="btn btn-primary" href={localePath(lang, '/extensions/')}>{t('home.cta.guide')}</a>
       </div>
 
       <div class="details">
-        <h2 class="block-title">Stack</h2>
-        <div class="stack">
-          {
-            Object.entries(stack).map(([key, items]) => (
-              <div class="stack-row">
-                <span class="stack-label">{stackLabels[key][lang]}</span>
-                <div class="chips">
-                  {items.map((i) => <span>{i}</span>)}
-                </div>
-              </div>
-            ))
-          }
-        </div>
-
-        <h2 class="block-title">{t('about.contact')}</h2>
+        <h2 class="block-title">{t('about.links')}</h2>
         <ul class="links">
           {
             links.map((l) => (
@@ -127,26 +89,6 @@ const openTo = lang === 'pt' ? 'Aberto a oportunidades' : 'Open to opportunities
     font-weight: 600;
   }
 
-  .open-to {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: var(--text-small) !important;
-    color: var(--absinthe) !important;
-    border: 1px solid rgba(var(--carmine-rgb), 0.22);
-    background: rgba(var(--velvet-rgb), 0.45);
-    border-radius: var(--radius-control);
-    padding: 0.35rem 0.95rem;
-    margin-top: 0.4rem;
-  }
-  .pip {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--absinthe);
-    box-shadow: 0 0 0 3px rgba(var(--absinthe-rgb), .18);
-  }
-
   .block-title {
     margin: 2.5rem 0 1.2rem;
     font-family: var(--font-display);
@@ -154,36 +96,6 @@ const openTo = lang === 'pt' ? 'Aberto a oportunidades' : 'Open to opportunities
     font-weight: 500;
   }
   .block-title:first-child { margin-top: 0; }
-
-  .stack {
-    display: grid;
-    gap: 0.9rem;
-    max-width: 720px;
-  }
-  .stack-row {
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    align-items: start;
-    gap: .75rem;
-  }
-  .stack-label {
-    font-size: var(--text-caption);
-    color: var(--ash-mauve);
-    padding-top: .25rem;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .chips span {
-    font-family: var(--font-mono);
-    font-size: var(--text-caption);
-    color: rgba(var(--pearl-rgb), 0.8);
-    border: 1px solid rgba(var(--carmine-rgb), 0.18);
-    border-radius: var(--radius-control);
-    padding: 0.22rem 0.65rem;
-  }
 
   .links {
     list-style: none;

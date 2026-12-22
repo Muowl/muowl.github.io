@@ -40,8 +40,8 @@ export const projects: ProjectEntry[] = [
         en: 'A JSON palette feeds the generator for VS Code and Windows Terminal files. Checks cover selected contrast pairs, colour format and shared ANSI values.',
       },
       result: {
-        pt: 'Um tema para VS Code e um esquema com as 16 cores ANSI para Windows Terminal, derivados da mesma fonte. O portfólio reutiliza essa paleta.',
-        en: 'A VS Code theme and a Windows Terminal scheme with all 16 ANSI colours, derived from the same source. This portfolio reuses that palette.',
+        pt: 'Um tema para VS Code e um esquema com as 16 cores ANSI para Windows Terminal, derivados da mesma fonte. Este site reutiliza essa paleta.',
+        en: 'A VS Code theme and a Windows Terminal scheme with all 16 ANSI colours, derived from the same source. This site reuses that palette.',
       },
     },
   },

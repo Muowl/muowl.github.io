@@ -49,6 +49,7 @@ const ogUrl = new URL(ogImage, site);
 const nav = [
   { key: 'nav.home', path: '/' },
   { key: 'nav.themes', path: '/themes/' },
+  { key: 'nav.extensions', path: '/extensions/' },
   { key: 'nav.projects', path: '/projects/' },
   { key: 'nav.about', path: '/about/' },
 ] as const;
@@ -148,7 +149,7 @@ const nav = [
 
     <footer class="site-foot">
       <a class="footer-signature" href={localePath(lang, '/')} aria-label="muowl"><Owl class="footer-owl" /><span>muowl.</span></a>
-      <div class="footer-links"><a href="mailto:felipe.cunha@archbyte.com.br">{t('contact.cta')}</a><a href={localePath(lang, '/about/')}>{t('nav.about')}</a></div>
+      <div class="footer-links"><a href={`${localePath(lang, '/extensions/')}#support`}>{t('support.cta')}</a><a href={localePath(lang, '/about/')}>{t('nav.about')}</a></div>
       <p class="foot-meta">
         {t('footer.built')} ·
         <a href="https://github.com/Muowl">github.com/Muowl</a>
@@ -522,12 +523,12 @@ const nav = [
       grid-column: 1 / -1;
       grid-row: 2;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, auto);
       width: 100%;
       margin-left: 0;
       gap: .25rem;
     }
-    .site-nav a { padding-inline: .25rem; }
+    .site-nav a { padding-inline: .15rem; font-size: var(--text-caption); }
     html { scroll-padding-top: 10rem; }
   }
 

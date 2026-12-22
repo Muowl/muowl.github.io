@@ -66,7 +66,7 @@ export const themes: ThemeEntry[] = [
     },
   },
   {
-    slug: 'cinder', name: 'Cinder', version: '0.3.1',
+    slug: 'cinder', name: 'Cinder', version: '0.3.2',
     tagline: { pt: 'carvão, brasa e espaço para pensar', en: 'charcoal, embers and room to think' },
     summary: {
       pt: 'Tema escuro para VS Code com fundo carvão e variáveis em tons neutros. Coral nas palavras-chave, ouro nas funções e verde-pátina nas strings.',

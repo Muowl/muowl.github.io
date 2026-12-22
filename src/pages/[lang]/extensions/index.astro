@@ -1,0 +1,194 @@
+---
+/** Guia das extensões: o que fazem, como instalar, usar, ajustar e pedir suporte. */
+import Base from '../../../layouts/Base.astro';
+import { langPaths } from '../../../i18n/paths';
+import { useTranslations, getLangFromUrl, localePath, type Lang } from '../../../i18n/ui';
+import { extensions, marketplaceUrl, openVsxUrl } from '../../../data/extensions';
+
+export const getStaticPaths = langPaths;
+
+const lang: Lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const copy = {
+  pt: {
+    title: 'Extensões',
+    subtitle: 'O que fazem e como usar',
+    lead: 'As extensões do muowl são temas de cores para o Visual Studio Code. Este guia reúne o que cada uma oferece, a instalação, a troca de variantes e o suporte.',
+    whatTitle: 'O que as extensões fazem',
+    what: [
+      'Cada extensão acrescenta um ou mais temas à lista de cores do VS Code. O tema define as cores da sintaxe, da interface do editor (barra lateral, abas, painéis, busca, diff) e do terminal integrado.',
+      'São pacotes só de cores: não executam código, não adicionam comandos, não coletam dados e não alteram seus arquivos. Fonte, tamanho do texto e ícones continuam como você configurou.',
+      'Todas são gratuitas e de código aberto.',
+    ],
+    installTitle: 'Instalar e ativar',
+    install: [
+      'Abra a aba Extensions no VS Code (<kbd>Ctrl+Shift+X</kbd>, ou <kbd>Cmd+Shift+X</kbd> no macOS) e busque pelo nome do tema. Confira se o publisher é <strong>muowl</strong>.',
+      'Clique em Install.',
+      'Abra “Preferences: Color Theme” (<kbd>Ctrl+K</kbd> <kbd>Ctrl+T</kbd>, ou <kbd>Cmd+K</kbd> <kbd>Cmd+T</kbd> no macOS) e escolha o tema ou a variante.',
+    ],
+    installNote: 'Se preferir o terminal, use o comando indicado em cada extensão abaixo. Editores compatíveis que usam o Open VSX, como o VSCodium, encontram os mesmos temas por lá.',
+    listTitle: 'Extensões publicadas',
+    listLead: 'O nome de cada variante é o que aparece na lista de temas do VS Code.',
+    variants: 'Variantes',
+    dark: 'escuro',
+    light: 'claro',
+    command: 'Instalar pelo terminal',
+    customTitle: 'Ajustar cores',
+    custom: 'Para mudar uma cor sem editar o tema, abra “Preferences: Open User Settings (JSON)” e acrescente uma regra com o nome do tema entre colchetes. Ela só vale quando esse tema está ativo. Este exemplo tira o itálico dos comentários no Vesperveil:',
+    updateTitle: 'Atualizar ou remover',
+    update: 'O VS Code atualiza as extensões automaticamente por padrão. Para remover, abra a aba Extensions, selecione o tema e clique em Uninstall; depois escolha outro tema em “Preferences: Color Theme”.',
+    supportTitle: 'Suporte',
+    support: 'Encontrou uma cor errada, pouco contraste ou um trecho sem destaque? Abra uma issue no repositório do tema com a versão do VS Code, a linguagem, um pequeno trecho de código e uma captura de tela.',
+  },
+  en: {
+    title: 'Extensions',
+    subtitle: 'What they do and how to use them',
+    lead: 'The muowl extensions are colour themes for Visual Studio Code. This guide covers what each one offers, installation, switching variants and support.',
+    whatTitle: 'What the extensions do',
+    what: [
+      'Each extension adds one or more themes to the VS Code colour theme list. A theme sets the colours of syntax, the editor interface (side bar, tabs, panels, search, diff) and the integrated terminal.',
+      'They are colour-only packages: they run no code, add no commands, collect no data and never change your files. Your font, text size and icons stay as you configured them.',
+      'All of them are free and open source.',
+    ],
+    installTitle: 'Install and activate',
+    install: [
+      'Open the Extensions view in VS Code (<kbd>Ctrl+Shift+X</kbd>, or <kbd>Cmd+Shift+X</kbd> on macOS) and search for the theme name. Check that the publisher is <strong>muowl</strong>.',
+      'Select Install.',
+      'Open “Preferences: Color Theme” (<kbd>Ctrl+K</kbd> <kbd>Ctrl+T</kbd>, or <kbd>Cmd+K</kbd> <kbd>Cmd+T</kbd> on macOS) and choose the theme or variant.',
+    ],
+    installNote: 'If you prefer the terminal, use the command shown with each extension below. Compatible editors that use Open VSX, such as VSCodium, offer the same themes there.',
+    listTitle: 'Published extensions',
+    listLead: 'Each variant name is the one shown in the VS Code theme list.',
+    variants: 'Variants',
+    dark: 'dark',
+    light: 'light',
+    command: 'Install from the terminal',
+    customTitle: 'Adjust colours',
+    custom: 'To change a colour without editing the theme, open “Preferences: Open User Settings (JSON)” and add a rule with the theme name in brackets. It only applies while that theme is active. This example removes italics from comments in Vesperveil:',
+    updateTitle: 'Update or remove',
+    update: 'VS Code updates extensions automatically by default. To remove one, open the Extensions view, select the theme and choose Uninstall, then pick another theme in “Preferences: Color Theme”.',
+    supportTitle: 'Support',
+    support: 'Found a wrong colour, low contrast or code without highlighting? Open an issue in the theme’s repository with your VS Code version, the language, a small code sample and a screenshot.',
+  },
+}[lang];
+
+const settingsExample = JSON.stringify(
+  {
+    'editor.tokenColorCustomizations': {
+      '[Vesperveil Dark]': {
+        textMateRules: [{ scope: 'comment', settings: { fontStyle: '' } }],
+      },
+    },
+  },
+  null,
+  2,
+);
+---
+
+<Base title={`${copy.title} — muowl`} description={copy.lead}>
+  <div class="wrap guide">
+    <div class="section-head">
+      <h1 class="section-title">{copy.title}</h1>
+    </div>
+    <p class="section-subtitle">{copy.subtitle}</p>
+    <p class="lead-text">{copy.lead}</p>
+
+    <section aria-labelledby="what-title">
+      <h2 id="what-title">{copy.whatTitle}</h2>
+      <div class="text">{copy.what.map((para) => <p>{para}</p>)}</div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">{copy.installTitle}</h2>
+      <div class="text">
+        <ol>{copy.install.map((step) => <li set:html={step} />)}</ol>
+        <p>{copy.installNote}</p>
+      </div>
+    </section>
+
+    <section id="list" aria-labelledby="list-title">
+      <h2 id="list-title">{copy.listTitle}</h2>
+      <p class="text">{copy.listLead}</p>
+      <div class="extension-list">
+        {
+          extensions.map((extension) => (
+            <article id={extension.id.split('.')[1]}>
+              <div class="row">
+                <h3>{extension.name}</h3>
+                <span class="version">v{extension.version}</span>
+              </div>
+              <p class="summary">{extension.summary[lang]}</p>
+              <dl>
+                <div>
+                  <dt>{copy.variants}</dt>
+                  <dd>{extension.variants.map((v) => `${v.label} (${copy[v.kind]})`).join(', ')}</dd>
+                </div>
+                <div>
+                  <dt>{copy.command}</dt>
+                  <dd><code>code --install-extension {extension.id}</code></dd>
+                </div>
+              </dl>
+              <div class="actions">
+                <a href={marketplaceUrl(extension.id)}>VS Code Marketplace</a>
+                <a href={openVsxUrl(extension.id)}>Open VSX</a>
+                {extension.themeSlug && <a href={localePath(lang, `/themes/${extension.themeSlug}/`)}>{t('themes.view')}</a>}
+                <a href={extension.repo}>GitHub</a>
+              </div>
+              {extension.disclaimer && <p class="disclaimer">{extension.disclaimer[lang]}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="custom-title">
+      <h2 id="custom-title">{copy.customTitle}</h2>
+      <div class="text">
+        <p>{copy.custom}</p>
+        <pre tabindex="0"><code>{settingsExample}</code></pre>
+      </div>
+    </section>
+
+    <section aria-labelledby="update-title">
+      <h2 id="update-title">{copy.updateTitle}</h2>
+      <p class="text">{copy.update}</p>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <h2 id="support-title">{copy.supportTitle}</h2>
+      <p class="text">{copy.support}</p>
+      <ul class="actions">
+        {extensions.map((extension) => <li><a href={`${extension.repo}/issues`}>{extension.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .guide section { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  h2 { font: 500 clamp(2rem, 4vw, 2.75rem)/1.15 var(--font-display); letter-spacing: -.02em; }
+  .text, .summary, dd { font-size: 1rem; line-height: 1.75; color: rgba(var(--pearl-rgb), .84); max-width: 68ch; }
+  .text { margin-top: 1rem; }
+  .text p + p, .text ol + p, .text pre { margin-top: 1rem; }
+  ol { padding-left: 1.4rem; display: grid; gap: .6rem; }
+  .text :global(strong) { color: var(--pearl); }
+  .text :global(kbd) { font: .875em var(--font-mono); padding: .1em .4em; border: var(--border-panel); border-radius: var(--radius-control); white-space: nowrap; }
+  .extension-list { display: grid; gap: 2.5rem; margin-top: 2rem; max-width: 960px; }
+  article { padding-top: 1.75rem; border-top: var(--border-panel); }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  h3 { font: 600 2.25rem/1.15 var(--font-display); }
+  .version { font: var(--text-caption)/1.6 var(--font-mono); color: var(--ash-mauve); }
+  .summary { margin-top: .6rem; }
+  dl { display: grid; gap: .75rem; margin-top: 1.25rem; }
+  dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.25rem; }
+  dt { color: var(--champagne); font-size: var(--text-small); padding-top: .15rem; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  code { font: var(--text-small)/1.7 var(--font-mono); }
+  pre { padding: 1.25rem; overflow-x: auto; background: var(--velvet); border: var(--border-panel); border-radius: var(--radius-panel); }
+  .actions { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; list-style: none; }
+  .actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); text-underline-offset: .3em; }
+  .actions a:hover { color: var(--champagne); }
+  .disclaimer { margin-top: .5rem; max-width: 75ch; font-size: var(--text-caption); line-height: 1.6; color: var(--ash-mauve); }
+  @media (max-width: 680px) { dl > div { grid-template-columns: 1fr; gap: .2rem; } }
+</style>

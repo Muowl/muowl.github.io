@@ -2,7 +2,8 @@
 /**
  * Raiz do site. Existe porque o i18n do Astro exige uma rota `/` para ancorar o
  * redirect ao idioma padrão. O conteúdo abaixo é a rede de segurança: manda quem
- * não fala português para /en/ e oferece os dois links caso o JS não rode.
+ * não fala português para /en/ e, caso o JS não rode, diz do que trata o site e
+ * oferece os dois links.
  */
 export const prerender = true;
 import { studioCss } from '../lib/studio';
@@ -14,7 +15,8 @@ import Favicons from '../components/Favicons.astro';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>muowl</title>
+    <title>muowl — VS Code themes</title>
+    <meta name="description" content="Colour theme extensions for Visual Studio Code: features, installation and support." />
     <Favicons />
     <link rel="canonical" href={new URL('/pt/', Astro.site ?? new URL('https://muowl.dev')).href} />
     <meta http-equiv="refresh" content="0; url=/pt/" />
@@ -33,7 +35,11 @@ import Favicons from '../components/Favicons.astro';
         display: grid;
         place-items: center;
         min-height: 100vh;
-        gap: 1rem;
+        padding: 1.5rem;
+        line-height: 1.7;
+      }
+      p {
+        margin-top: 1rem;
       }
       a {
         color: var(--carmine);
@@ -41,6 +47,10 @@ import Favicons from '../components/Favicons.astro';
     </style>
   </head>
   <body>
-    <p><a href="/pt/">Português</a> · <a href="/en/">English</a></p>
+    <main>
+      <h1>muowl</h1>
+      <p lang="en">Colour theme extensions for Visual Studio Code. <a href="/en/">Read in English</a> · <a href="/en/extensions/">Features and setup guide</a></p>
+      <p>Extensões de temas de cores para o Visual Studio Code. <a href="/pt/">Ler em português</a> · <a href="/pt/extensions/">Recursos e guia de uso</a></p>
+    </main>
   </body>
 </html>

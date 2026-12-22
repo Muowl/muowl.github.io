@@ -2,12 +2,16 @@
 
 # muowl.dev
 
-**Portfólio, temas e projetos.** · [muowl.dev](https://muowl.dev)
+**Temas de cores para VS Code: vitrines e guia de uso.** · [muowl.dev](https://muowl.dev)
 
 </div>
 
 Site estático em [Astro](https://astro.build), bilíngue (PT/EN), publicado no
 GitHub Pages a cada push na `main`.
+
+É o domínio do publisher `muowl` no VS Code Marketplace. A verificação exige
+conteúdo sobre as extensões e nenhum dado pessoal: nome, e-mail, perfis e
+currículo ficam fora do site.
 
 ## Rodando
 
@@ -20,7 +24,7 @@ npm run preview    # serve o dist/
 
 ## Identidade e paletas
 
-A identidade principal do portfólio deriva diretamente da paleta Vesperveil em
+A identidade principal do site deriva diretamente da paleta Vesperveil em
 `src/data/vesperveil.palette.json`, com marcas VHS discretas. Cada vitrine
 preserva a identidade do próprio tema.
 As paletas de Carmilla, Papilio e Cinder são cópias byte-a-byte dos repositórios
@@ -51,7 +55,8 @@ src/
 ```
 
 Adicionar um tema é uma entrada em `src/data/themes.ts`; um projeto, uma entrada
-em `src/data/projects.ts`. Nenhuma rota nova precisa ser criada.
+em `src/data/projects.ts`; uma extensão publicada, uma entrada em
+`src/data/extensions.ts`, que alimenta o guia em `/extensions/`. Nenhuma rota nova precisa ser criada.
 
 A home compara Vesperveil, Cinder e Carmilla com a mesma amostra TypeScript.
 O seletor usa radios nativos e CSS, funciona sem JavaScript e aceita navegação

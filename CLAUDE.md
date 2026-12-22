@@ -4,12 +4,23 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 
 ## What this is
 
-The site behind **muowl.dev** — portfolio, theme showcases and projects. Astro,
+The site behind **muowl.dev** — theme showcases, extension guide and projects. Astro,
 static output, no framework runtime, deployed to GitHub Pages by
 `.github/workflows/deploy.yml` on every push to `main`.
 
 It is a **separate repo from the themes themselves**. `Muowl/carmilla` holds the
 theme (palette, VS Code port, changelog); this repo only presents it.
+
+## No personal data on the site
+
+`muowl.dev` is the domain submitted for publisher verification on the VS Code
+Marketplace. The Marketplace team rejected it once (2026-12-22) for containing
+personal info. Pages, metadata and social cards speak for the publisher
+**muowl**: no real name, e-mail, personal profiles or résumé content. Support goes
+through each theme's GitHub issues.
+
+The site must also describe the extensions: what they do and how to use them.
+That lives in `/extensions/`, fed by `src/data/extensions.ts`.
 
 ## The palette rule — read this before touching any colour
 
@@ -54,7 +65,7 @@ and version together when adopting a newer release, including its generated
 `docs/preview.tokens.json` sample, icons and VSIX in `public/themes/carmilla/`.
 
 ## i18n
-The portfolio uses Vesperveil as its base palette, mapped by `src/lib/studio.ts`
+The site uses Vesperveil as its base palette, mapped by `src/lib/studio.ts`
 from the byte-identical `src/data/vesperveil.palette.json` copy. Theme showcases
 retain their own palettes. The global site chrome uses restrained VHS cues. Cinder's foundation, semantic and
 syntax JSON files are byte-identical upstream copies refreshed by `sync:palette`.
@@ -80,6 +91,9 @@ languages are indexable. Rules:
   and the sitemap follow automatically. The detail route
   `src/pages/[lang]/themes/[slug].astro` renders a per-theme showcase component
   chosen by slug.
+- **A published extension**: add an entry to `src/data/extensions.ts`. Versions of
+  themes with a showcase come from `themes.ts`; variant labels must match the
+  extension manifest.
 - **A project**: add an entry to `src/data/projects.ts`. No new route needed.
 
 ## Deploy
