@@ -4,6 +4,7 @@
  * detalhe fica em `src/pages/[lang]/themes/<slug>.astro`.
  */
 import { flavors, tokens } from '../lib/palette';
+import { accent as cadenzaAccent, palette as cadenza, swatches as cadenzaSwatches, variants as cadenzaVariants } from '../lib/cadenza';
 import { cinder, cinderSwatches } from '../lib/cinder';
 import { vesperveil, vesperveilSwatches } from '../lib/vesperveil';
 import {
@@ -44,6 +45,27 @@ export interface ThemeEntry {
 }
 
 export const themes: ThemeEntry[] = [
+  {
+    slug: 'cadenza', name: 'Cadenza', version: '0.3.0',
+    tagline: { pt: 'a orquestra para, o solista continua', en: 'the orchestra stops, the soloist plays on' },
+    summary: {
+      pt: 'Tema quase preto e contido. Escarlate marca o fluxo de controle, ouro as strings, jade as funções e lilás os tipos. A variante Chandelier troca o escarlate por bronze e reserva o vermelho para erros.',
+      en: 'A restrained near-black theme. Scarlet marks control flow, gold strings, jade functions and lilac types. The Chandelier variant swaps scarlet for bronze and keeps red for errors.',
+    },
+    cardSummary: { pt: 'Quase preto e contido: vermelho só no fluxo de controle e nas tags. Inclui a variante Chandelier, em bronze.', en: 'Near-black and restrained: red only for control flow and tags. Includes the bronze Chandelier variant.' },
+    repo: 'https://github.com/Muowl/cadenza',
+    icon: '/themes/cadenza/icon.svg',
+    marketplace: 'https://marketplace.visualstudio.com/items?itemName=muowl.cadenza-theme',
+    openVsx: 'https://open-vsx.org/extension/muowl/cadenza-theme',
+    tokenCount: cadenzaSwatches('base').length, flavorCount: cadenzaVariants.length,
+    tokenLabel: { pt: 'cores em destaque', en: 'featured colours' },
+    strip: [cadenza.bg0, cadenza.bg3, cadenza.scarlet, cadenza.gold, cadenza.jade, cadenza.lilac],
+    accent: cadenzaAccent(), published: true,
+    disclaimer: {
+      pt: 'Projeto de fã, sem vínculo com a HoYoverse. Paleta inspirada em Astra Yao (Zenless Zone Zero); não inclui arte oficial.',
+      en: 'A fan-made project, unaffiliated with HoYoverse. Palette inspired by Astra Yao (Zenless Zone Zero); no official artwork is included.',
+    },
+  },
   {
     slug: 'vesperveil', name: 'Vesperveil', version: '0.2.0',
     tagline: { pt: 'vinho, marfim e um véu de carmim', en: 'wine, ivory and a veil of carmine' },

@@ -24,12 +24,13 @@ npm run preview    # serve o dist/
 
 ## Identidade e paletas
 
-A identidade principal do site deriva diretamente da paleta Vesperveil em
-`src/data/vesperveil.palette.json`, com marcas VHS discretas. Cada vitrine
+A identidade principal do site deriva diretamente da paleta Cadenza em
+`src/data/cadenza.palette.yaml`: fundo único, bordas finas e vermelho só no que
+está ativo. Cada vitrine
 preserva a identidade do próprio tema.
 As paletas de Carmilla, Papilio e Cinder são cópias byte-a-byte dos repositórios
 originais; o loader do Cinder resolve os tokens semânticos e de sintaxe.
-`npm run assets:studio` gera o ícone e os cards sociais de muowl e Cinder.
+`npm run assets:studio` gera o ícone e os cards sociais de muowl, Cadenza e Cinder.
 
 ```sh
 npm run sync:palette             # atualiza a cópia a partir de main
@@ -58,9 +59,10 @@ Adicionar um tema é uma entrada em `src/data/themes.ts`; um projeto, uma entrad
 em `src/data/projects.ts`; uma extensão publicada, uma entrada em
 `src/data/extensions.ts`, que alimenta o guia em `/extensions/`. Nenhuma rota nova precisa ser criada.
 
-A home compara Vesperveil, Cinder e Carmilla com a mesma amostra TypeScript.
-O seletor usa radios nativos e CSS, funciona sem JavaScript e aceita navegação
-por teclado. `src/lib/theme-preview.ts` mapeia as paletas existentes para os
+A home abre com o Cadenza em `CadenzaEditor.astro`, que permite isolar uma cor da
+sintaxe e trocar para a variante Chandelier. Os controles são radios nativos e
+CSS, funcionam sem JavaScript e aceitam navegação por teclado. Os outros temas
+aparecem em cards com a mesma amostra TypeScript. `src/lib/theme-preview.ts` mapeia as paletas existentes para os
 papéis dessa amostra; nenhum componente define cores próprias. Os cards usam
 a mesma prévia e uma descrição curta em `cardSummary`.
 

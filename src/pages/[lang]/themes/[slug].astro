@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ThemeInstallation from '../../../components/ThemeInstallation.astro';
+import CadenzaShowcase from '../../../components/CadenzaShowcase.astro';
 import CarmillaShowcase from '../../../components/CarmillaShowcase.astro';
 import CarmillaFlavorSwitch from '../../../components/CarmillaFlavorSwitch.astro';
 import PapilioShowcase from '../../../components/PapilioShowcase.astro';
@@ -34,8 +35,8 @@ const ogImage = existsSync(join(process.cwd(), 'public', 'og', `${slug}.png`))
   ? `/og/${slug}.png`
   : '/og/default.png';
 
-// A página de um tema é pintada por ele. O Carmilla já é a paleta do site, então
-// só os outros precisam reescrever as variáveis. O CSS do Papilio já emite os
+// A página de um tema é pintada por ele. O Cadenza já é a paleta do site e o
+// Carmilla é o padrão das vitrines; os outros reescrevem as variáveis. O CSS do Papilio já emite os
 // dois flavors; o script abaixo reaplica o escolhido antes da primeira pintura.
 const paletteOverride = slug === 'vesperveil' ? vesperveilSiteCss() : slug === 'papilio' ? papilioSiteVars(':root') : slug === 'cinder' ? cinderSiteCss() : undefined;
 const themeColorOverride = slug === 'vesperveil' ? vesperveil.deep : slug === 'papilio' ? papilioBg : slug === 'cinder' ? cinder.deep : undefined;
@@ -79,6 +80,7 @@ const papilioThemeColors =
       <div class="hero-actions"><a href="#editor">{t('theme.preview')}</a><a href="#install">{t('theme.install.cta')}</a></div>
     </header>
 
+    {slug === 'cadenza' && <CadenzaShowcase><ThemeInstallation slot="installation" theme={theme} lang={lang} /></CadenzaShowcase>}
     {slug === 'carmilla' && <CarmillaShowcase><ThemeInstallation slot="installation" theme={theme} lang={lang} /></CarmillaShowcase>}
     {slug === 'papilio' && <><ThemeInstallation theme={theme} lang={lang} /><PapilioShowcase /></>}
     {slug === 'cinder' && <CinderShowcase><ThemeInstallation slot="installation" theme={theme} lang={lang} /></CinderShowcase>}
@@ -105,6 +107,8 @@ const papilioThemeColors =
   .theme-hero h1 { font: 600 clamp(3.5rem, 8vw, 6.5rem)/1.05 var(--font-display); letter-spacing: -.035em; color: var(--pearl); margin-bottom: .8rem; overflow-wrap: anywhere; }
   .theme-hero .subtitle { font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.5; color: var(--wisteria); margin: 0 auto 1rem; max-width: 40ch; text-wrap: balance; }
   .theme-hero .lead { font-size: 1rem; max-width: 58ch; margin: 0 auto; color: rgba(var(--pearl-rgb), .86); line-height: 1.75; text-wrap: pretty; }
+  :global(html[data-studio]) .theme-hero h1 { font-weight: 500; letter-spacing: -.045em; }
+  :global(html[data-studio]) .theme-hero .subtitle { color: var(--ash-mauve); }
   .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
   .hero-actions a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .3em; font-size: var(--text-small); }
   .hero-actions a:hover { color: var(--champagne); }

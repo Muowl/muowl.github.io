@@ -9,12 +9,12 @@ const pt = lang === 'pt';
   <div class="preview-bar"><span>{name}</span><span>studio.ts</span></div>
   <div class="preview-code" tabindex={decorative ? undefined : '0'} role={decorative ? undefined : 'region'} aria-label={decorative ? undefined : `${pt ? 'Prévia TypeScript' : 'TypeScript preview'} — ${name}`}>
     <pre><code><span class="comment">// {pt ? 'O mesmo código, outras cores.' : 'Same code, different colours.'}</span>
-<span class="keyword">type</span> <span class="type">Studio</span> = {'{'}
+<span class="storage">type</span> <span class="type">Studio</span> = {'{'}
   name: <span class="type">string</span>;
   colors: <span class="type">number</span>;
 {'}'};
 
-<span class="keyword">export function</span> <span class="fn">createStudio</span>(): <span class="type">Studio</span> {'{'}
+<span class="storage">export function</span> <span class="fn">createStudio</span>(): <span class="type">Studio</span> {'{'}
   <span class="keyword">return</span> {'{'} name: <span class="string">'muowl'</span>, colors: <span class="number">13</span> {'}'};
 {'}'}</code></pre>
   </div>
@@ -28,7 +28,7 @@ const pt = lang === 'pt';
   .preview-code:focus-visible { outline-offset: -3px; }
   pre { margin: 0; font: .875rem/1.85 var(--font-mono); tab-size: 2; }
   .comment { color: var(--preview-muted); font-style: italic; }
-  .keyword { color: var(--preview-keyword); } .type { color: var(--preview-type); }
+  .keyword { color: var(--preview-keyword); } .storage { color: var(--preview-storage, var(--preview-keyword)); } .type { color: var(--preview-type); }
   .fn { color: var(--preview-fn); } .string { color: var(--preview-string); } .number { color: var(--preview-number); }
   figcaption { padding: .75rem 1.25rem; border-top: 1px solid var(--preview-border); color: var(--preview-muted); font: .75rem/1.6 var(--font-body); }
   .compact { border: 0; border-radius: 0; }

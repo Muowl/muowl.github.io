@@ -21,10 +21,35 @@ export interface ProjectEntry {
 
 export const projects: ProjectEntry[] = [
   {
+    name: 'cadenza',
+    summary: {
+      pt: 'Tema para VS Code, kitty, Hyprland e Waybar gerado de uma paleta YAML, com verificações de contraste, daltonismo e tokenização. A paleta também é usada neste site.',
+      en: 'A theme for VS Code, kitty, Hyprland and Waybar generated from a YAML palette, with contrast, colour-blindness and tokenization checks. This site also uses the palette.',
+    },
+    url: 'https://github.com/Muowl/cadenza',
+    stack: ['TypeScript', 'YAML', 'VS Code', 'Base24'],
+    year: 2026,
+    themeSlug: 'cadenza',
+    caseStudy: {
+      challenge: {
+        pt: 'Usar pouca cor sem perder informação: cada matiz precisa manter o mesmo sentido em linguagens cujas gramáticas e language servers classificam o código de formas diferentes.',
+        en: 'Use little colour without losing information: each hue has to keep its meaning across languages whose grammars and language servers classify code differently.',
+      },
+      approach: {
+        pt: 'Um arquivo YAML define as cores e os papéis de cada uma; a variante Chandelier declara só o que muda. O build falha se o contraste cair abaixo do piso, se duas cores de sintaxe se confundirem em simulações de protanopia e deuteranopia ou se um token mudar de cor.',
+        en: 'One YAML file defines the colours and their roles; the Chandelier variant declares only what changes. The build fails if contrast drops below its floor, if two syntax colours merge under simulated protanopia and deuteranopia, or if a token changes colour.',
+      },
+      result: {
+        pt: 'Duas variantes para VS Code e arquivos para kitty, Hyprland, Waybar, Base24 e JSON, todos gerados da mesma fonte.',
+        en: 'Two VS Code variants plus files for kitty, Hyprland, Waybar, Base24 and JSON, all generated from the same source.',
+      },
+    },
+  },
+  {
     name: 'vesperveil',
     summary: {
-      pt: 'Tema para VS Code e esquema de cores para Windows Terminal. A paleta fica em JSON e também é usada neste site.',
-      en: 'A VS Code theme and a Windows Terminal colour scheme. Its palette is stored in JSON and also used by this site.',
+      pt: 'Tema para VS Code e esquema de cores para Windows Terminal. A paleta fica em JSON e alimenta as duas saídas.',
+      en: 'A VS Code theme and a Windows Terminal colour scheme. Its palette is stored in JSON and feeds both outputs.',
     },
     url: 'https://github.com/Muowl/vesperveil',
     stack: ['Design tokens', 'JSON', 'VS Code'],
@@ -32,16 +57,16 @@ export const projects: ProjectEntry[] = [
     themeSlug: 'vesperveil',
     caseStudy: {
       challenge: {
-        pt: 'Manter a mesma identidade de cores no editor, no terminal e neste site sem editar cada saída manualmente.',
-        en: 'Keep the same colour identity across the editor, terminal and this site without editing every output by hand.',
+        pt: 'Manter a mesma identidade de cores no editor e no terminal sem editar cada saída manualmente.',
+        en: 'Keep the same colour identity across the editor and terminal without editing every output by hand.',
       },
       approach: {
         pt: 'Uma paleta JSON alimenta o gerador dos arquivos para VS Code e Windows Terminal. As verificações cobrem pares de contraste selecionados, o formato das cores e os valores ANSI compartilhados.',
         en: 'A JSON palette feeds the generator for VS Code and Windows Terminal files. Checks cover selected contrast pairs, colour format and shared ANSI values.',
       },
       result: {
-        pt: 'Um tema para VS Code e um esquema com as 16 cores ANSI para Windows Terminal, derivados da mesma fonte. Este site reutiliza essa paleta.',
-        en: 'A VS Code theme and a Windows Terminal scheme with all 16 ANSI colours, derived from the same source. This site reuses that palette.',
+        pt: 'Um tema para VS Code e um esquema com as 16 cores ANSI para Windows Terminal, derivados da mesma fonte.',
+        en: 'A VS Code theme and a Windows Terminal scheme with all 16 ANSI colours, derived from the same source.',
       },
     },
   },

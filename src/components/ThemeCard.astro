@@ -1,7 +1,7 @@
 ---
 import type { ThemeEntry } from '../data/themes';
 import ThemePreview from './ThemePreview.astro';
-import type { PreviewTheme } from '../lib/theme-preview';
+import { previewPalettes, type PreviewTheme } from '../lib/theme-preview';
 import { localePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -15,7 +15,7 @@ const href = localePath(lang, `/themes/${theme.slug}/`);
 ---
 
 <a class="theme-card" href={href} style={`--card-accent:${theme.accent}`}>
-  {['vesperveil', 'cinder', 'carmilla'].includes(theme.slug) ? <ThemePreview theme={theme.slug as PreviewTheme} name={theme.name} lang={lang} compact decorative /> : <div class="strip" aria-hidden="true">{theme.strip.map(hex => <span style={`background:${hex}`} />)}</div>}
+  {theme.slug in previewPalettes ? <ThemePreview theme={theme.slug as PreviewTheme} name={theme.name} lang={lang} compact decorative /> : <div class="strip" aria-hidden="true">{theme.strip.map(hex => <span style={`background:${hex}`} />)}</div>}
   <div class="body">
     <div class="top">
       <h3>{theme.name}</h3>
@@ -86,10 +86,10 @@ const href = localePath(lang, `/themes/${theme.slug}/`);
 
   h3 {
     font-family: var(--font-display);
-    font-size: 2.25rem;
-    line-height: 1.15;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -.03em;
   }
 
   .version {
@@ -114,8 +114,8 @@ const href = localePath(lang, `/themes/${theme.slug}/`);
 
   .summary {
     font-size: 1rem;
-    line-height: 1.75;
-    color: rgba(var(--pearl-rgb), 0.84);
+    line-height: 1.65;
+    color: var(--ash-mauve);
     text-wrap: pretty;
     margin-top: 0.8rem;
   }

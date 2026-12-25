@@ -1,3 +1,4 @@
+import { syntax as cadenzaSyntax, palette as cadenza } from './cadenza';
 import { vesperveil } from './vesperveil';
 import { cinder } from './cinder';
 import { resolveColors } from './palette';
@@ -5,6 +6,13 @@ import { resolveColors } from './palette';
 // A mesma amostra usa os papéis de sintaxe de cada paleta, sem cores locais.
 const carmilla = resolveColors('base');
 export const previewPalettes = {
+  cadenza: {
+    background: cadenza.bg0, surface: cadenza.bg0, text: cadenza.fg0, muted: cadenza.muted,
+    border: cadenza.bg3, keyword: cadenzaSyntax('keyword'), type: cadenzaSyntax('type'),
+    fn: cadenzaSyntax('function'), string: cadenzaSyntax('string'), number: cadenzaSyntax('number'),
+    // No Cadenza, declarações (`type`, `export`) não têm a cor das palavras-chave.
+    storage: cadenzaSyntax('storage'),
+  },
   vesperveil: {
     background: vesperveil.background, surface: vesperveil.deep,
     text: vesperveil.foreground, muted: vesperveil.muted, border: vesperveil.border,

@@ -17,6 +17,18 @@ const carmillaSource = JSON.parse(await readFile(new URL('../src/data/carmilla.s
 
 /** Uma entrada por tema. O formato do arquivo é escolha de cada repo. */
 const SOURCES = [
+  // O Cadenza também dá as cores do próprio site (src/lib/studio.ts).
+  {
+    theme: 'cadenza',
+    url: 'https://raw.githubusercontent.com/Muowl/cadenza/main/palette/cadenza.yaml',
+    target: '../src/data/cadenza.palette.yaml',
+  },
+  // Overlay da variante: só o que muda. O loader mescla com a base.
+  {
+    theme: 'cadenza-chandelier',
+    url: 'https://raw.githubusercontent.com/Muowl/cadenza/main/palette/cadenza-chandelier.yaml',
+    target: '../src/data/cadenza-chandelier.palette.yaml',
+  },
   {
     theme: 'vesperveil',
     url: 'https://raw.githubusercontent.com/Muowl/vesperveil/main/src/palette.json',

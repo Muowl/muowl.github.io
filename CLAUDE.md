@@ -34,6 +34,8 @@ npm run sync:palette -- --check   # falha se alguma estiver desatualizada (roda 
 
 | Tema     | Fonte                                       | Cópia                            | Loader              |
 | -------- | ------------------------------------------- | -------------------------------- | ------------------- |
+| Cadenza | `Muowl/cadenza` → `palette/cadenza.yaml` | `src/data/cadenza.palette.yaml` | `src/lib/cadenza.ts` |
+| Cadenza Chandelier | `…/palette/cadenza-chandelier.yaml` (overlay) | `src/data/cadenza-chandelier.palette.yaml` | mesclado em `cadenza.ts` |
 | Vesperveil | `Muowl/vesperveil` → `src/palette.json` | `src/data/vesperveil.palette.json` | `src/lib/vesperveil.ts` |
 | Carmilla | `Muowl/carmilla` → `palette/carmilla.toml`  | `src/data/carmilla.palette.toml` | `src/lib/palette.ts` |
 | Papilio  | `Muowl/papilio-theme` → `palette/papilio.yaml` | `src/data/papilio.palette.yaml` | `src/lib/papilio.ts` |
@@ -65,9 +67,13 @@ and version together when adopting a newer release, including its generated
 `docs/preview.tokens.json` sample, icons and VSIX in `public/themes/carmilla/`.
 
 ## i18n
-The site uses Vesperveil as its base palette, mapped by `src/lib/studio.ts`
-from the byte-identical `src/data/vesperveil.palette.json` copy. Theme showcases
-retain their own palettes. The global site chrome uses restrained VHS cues. Cinder's foundation, semantic and
+The site uses Cadenza as its base palette (`src/lib/studio.ts` → `src/lib/cadenza.ts`)
+and its structure: one flat background, hairline borders, grey text, a light primary
+button, red only for what is active. The type is Host Grotesk. Other theme showcases
+retain their own palettes and Cormorant/Plex. `CadenzaEditor.astro` isolates a syntax
+colour and switches variant with native radios and `:has()`, no JavaScript; its code
+in `src/data/cadenza.sample.ts` mirrors the theme's `tests/fixtures/preview.tsx`,
+and `public/themes/cadenza/` holds copies of that repo's generated assets. Cinder's foundation, semantic and
 syntax JSON files are byte-identical upstream copies refreshed by `sync:palette`.
 
 

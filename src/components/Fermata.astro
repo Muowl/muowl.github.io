@@ -1,0 +1,14 @@
+---
+/** A fermata do ícone do Cadenza, recortada para servir de forma grande. */
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class:list={['fermata', className]} viewBox="84 146 345 194" aria-hidden="true">
+  <path class="arc" d="M84 330C92 214 166 146 256 146C346 146 420 214 428 330C429 340 420 344 414 336C384 246 326 200 256 200C186 200 128 246 98 336C92 344 83 340 84 330Z" />
+  <circle class="point" cx="256" cy="302" r="38" />
+</svg>
+<style>
+  .fermata { display: block; overflow: visible; }
+  .arc { fill: var(--pearl); }
+  .point { fill: var(--carmine); transform-box: fill-box; transform-origin: center; transition: fill .35s; }
+</style>

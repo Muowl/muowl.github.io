@@ -40,6 +40,7 @@ function fromTheme(slug: string, id: string, variants: ExtensionEntry['variants'
 }
 
 export const extensions: ExtensionEntry[] = [
+  fromTheme('cadenza', 'muowl.cadenza-theme', dark('Cadenza', 'Cadenza Chandelier')),
   fromTheme('vesperveil', 'muowl.vesperveil', dark('Vesperveil Dark')),
   fromTheme('cinder', 'muowl.cinder-warm-theme', dark('Cinder')),
   fromTheme('carmilla', 'muowl.carmilla', dark('Carmilla', 'Carmilla Amethyst', 'Carmilla Moonstone')),
@@ -56,21 +57,6 @@ export const extensions: ExtensionEntry[] = [
     disclaimer: {
       pt: 'Projeto de fã, sem vínculo com a HoYoverse. Paleta inspirada em Evernight (Honkai: Star Rail).',
       en: 'A fan-made project, unaffiliated with HoYoverse. Palette inspired by Evernight (Honkai: Star Rail).',
-    },
-  },
-  {
-    id: 'muowl.cadenza-theme',
-    name: 'Cadenza',
-    version: '0.2.0',
-    summary: {
-      pt: 'Tema quase preto e contido. Escarlate marca o fluxo de controle, ouro as strings, jade as funções e lilás os tipos. A variante Chandelier troca o escarlate por bronze e reserva o vermelho para erros.',
-      en: 'A restrained near-black theme. Scarlet marks control flow, gold strings, jade functions and lilac types. The Chandelier variant swaps scarlet for bronze and keeps red for errors.',
-    },
-    variants: dark('Cadenza', 'Cadenza Chandelier'),
-    repo: 'https://github.com/Muowl/cadenza',
-    disclaimer: {
-      pt: 'Projeto de fã, sem vínculo com a HoYoverse. Paleta inspirada em Astra Yao (Zenless Zone Zero).',
-      en: 'A fan-made project, unaffiliated with HoYoverse. Palette inspired by Astra Yao (Zenless Zone Zero).',
     },
   },
   {

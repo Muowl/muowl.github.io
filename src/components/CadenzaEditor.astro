@@ -1,0 +1,107 @@
+---
+/**
+ * Editor do Cadenza com dois controles nativos, sem JavaScript: isolar uma cor da
+ * sintaxe e trocar a variante (que repinta a página; ver `cadenzaSiteCss`).
+ */
+import { sampleFile, sampleLines } from '../data/cadenza.sample';
+import { variants, voices } from '../lib/cadenza';
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** Papéis que compartilham cor com cada opção de isolar. */
+const VOICE_OF: Record<string, string> = {
+  keyword: 'control', tag: 'control', string: 'string', function: 'function', attribute: 'function',
+  type: 'type', number: 'number', constant: 'number', interpolation: 'number', escape: 'number',
+};
+---
+<div class="editor" id="editor">
+  <div class="bar">
+    <span class="tab">{sampleFile}</span>
+    <fieldset class="variants">
+      <legend class="sr">{t('flavor.label')}</legend>
+      {variants.map(({ id, name }, i) => <label><input type="radio" name="cadenza-variant" value={id} data-cadenza-variant checked={i === 0} /><span>{name.replace('Cadenza ', '')}</span></label>)}
+    </fieldset>
+  </div>
+  <fieldset class="voices">
+    <legend>{t('cadenza.solo')}</legend>
+    <label><input type="radio" name="cadenza-voice" value="all" checked /><span class="voice"><span class="name">{t('cadenza.solo.all')}</span></span></label>
+    {voices.map((voice) => (
+      <label>
+        <input type="radio" name="cadenza-voice" value={voice.id} />
+        <span class="voice" style={`--voice:var(--syn-${voice.role})`}><span class="name">{voice.label[lang]}</span><code>{voice.sample}</code></span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="code" tabindex="0" role="region" aria-label={`${t('cadenza.code')}: ${sampleFile}`}>
+    <pre><code>{sampleLines.map((line) => <span class="line">{line.map(({ role, text }) => <span class={`tok s-${role}`} data-voice={VOICE_OF[role]}>{text}</span>)}{'\n'}</span>)}</code></pre>
+  </div>
+</div>
+<style>
+  .editor { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); border: 1px solid var(--hairline); border-radius: .5rem; background: var(--crypt); overflow: hidden; }
+  fieldset { border: 0; min-width: 0; }
+  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  label { position: relative; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .bar { grid-column: 1 / -1; display: flex; align-items: stretch; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--hairline); }
+  .tab { display: flex; align-items: center; margin-left: 17.5rem; padding: 0 1.5rem; border-bottom: 2px solid var(--carmine); margin-bottom: -1px; font-size: var(--text-small); }
+  .variants { display: flex; padding: .4rem; }
+  .variants span { display: flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: var(--radius-control); color: var(--ash-mauve); font-size: var(--text-small); }
+  .variants label:hover span { color: var(--pearl); }
+  .variants input:checked + span { background: var(--raised); color: var(--pearl); }
+
+  .voices { padding: 1.1rem 0 1.5rem; border-right: 1px solid var(--hairline); }
+  .voices legend { float: left; width: 100%; padding: 0 1.25rem .6rem; color: var(--ash-mauve); font-size: var(--text-small); }
+  .voices label { display: block; clear: both; }
+  .voice { display: block; padding: .65rem 1.25rem; border-left: 2px solid transparent; color: var(--ash-mauve); }
+  .name { display: block; font-size: var(--text-small); line-height: 1.45; }
+  .voice code { display: block; color: var(--voice); font: var(--text-caption)/1.6 var(--font-mono); white-space: pre; }
+  .voices label:hover .name { color: var(--pearl); }
+  .voices input:checked + .voice { background: var(--raised); border-left-color: var(--voice, var(--pearl)); }
+  .voices input:checked + .voice .name { color: var(--pearl); }
+  input:focus-visible + span { outline: 2px solid var(--carmine); outline-offset: -2px; }
+
+  .code { min-width: 0; padding: 1.1rem 0 1.5rem; overflow-x: auto; }
+  .code:focus-visible { outline-offset: -3px; }
+  pre { width: max-content; min-width: 100%; font: .9rem/1.72 var(--font-mono); counter-reset: line; }
+  pre code { font: inherit; }
+  .line { display: block; padding-right: 1.5rem; counter-increment: line; }
+  .line::before { content: counter(line); display: inline-block; width: 3.4rem; padding-right: 1.5rem; text-align: right; color: var(--muted); }
+  .tok { transition: color .25s; }
+  .s-comment { color: var(--syn-comment); font-style: italic; }
+  .s-storage { color: var(--syn-storage); }
+  .s-punctuation { color: var(--syn-punctuation); }
+  .s-variable, .s-property { color: var(--syn-variable); }
+  .s-parameter { color: var(--syn-parameter); font-style: italic; }
+  .s-keyword { color: var(--syn-keyword); }
+  .s-tag { color: var(--syn-tag); }
+  .s-string { color: var(--syn-string); }
+  .s-function { color: var(--syn-function); }
+  .s-attribute { color: var(--syn-attribute); font-style: italic; }
+  .s-type { color: var(--syn-type); }
+  .s-number, .s-constant { color: var(--syn-number); }
+  .s-interpolation, .s-escape { color: var(--syn-escape); }
+
+  /* Isolar uma cor: todo o resto recua para um cinza só. */
+  .editor:has([value='control']:checked) .tok:not([data-voice='control']),
+  .editor:has([value='string']:checked) .tok:not([data-voice='string']),
+  .editor:has([value='function']:checked) .tok:not([data-voice='function']),
+  .editor:has([value='type']:checked) .tok:not([data-voice='type']),
+  .editor:has([value='number']:checked) .tok:not([data-voice='number']) { color: color-mix(in srgb, var(--muted) 52%, var(--crypt)); }
+
+  @media (max-width: 860px) {
+    .editor { grid-template-columns: minmax(0, 1fr); }
+    .tab { margin-left: 0; padding-inline: 1.1rem; }
+    .voices { display: flex; flex-wrap: wrap; gap: .35rem; padding: .9rem; border-right: 0; border-bottom: 1px solid var(--hairline); }
+    .voices legend { padding: 0 .2rem .6rem; }
+    .voice { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--hairline); border-radius: var(--radius-control); }
+    .voice::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: var(--voice, var(--pearl)); }
+    .voices input:checked + .voice { border-color: var(--voice, var(--pearl)); }
+    .voice code { display: none; }
+    pre { font-size: .8rem; }
+    .line::before { width: 2.6rem; padding-right: 1rem; }
+  }
+  @media (max-width: 480px) { .variants span { padding-inline: .7rem; } }
+</style>

@@ -1,0 +1,50 @@
+# ============================================================
+# VARIANT "Cadenza Chandelier" — Astra's black-and-white outfit
+# (the Chandelier skin). The jacket's red goes; the bronze of the
+# ribbons takes over as the accent.
+#
+# This is an OVERLAY: only what changes. Everything else (text, the
+# other accents, anchors, roles not listed) comes from cadenza.yaml —
+# see loadPaletteVariant in src/lib/palette.ts. All three gates run on
+# this variant just like on the base.
+#
+# Who it's for: people who want Cadenza without red in the syntax. Here
+# red is left for ONE thing only — errors — and weighs more for it.
+# ============================================================
+
+meta:
+  name: "Cadenza Chandelier"
+  slug: "cadenza-chandelier"
+  variant: "dark"
+  author: "muowl"
+  description: "Variant without red in the syntax: a darker background (the black dress) and bronze as the accent."
+
+palette:
+  # Backgrounds one step darker (L .145 in the editor, close to #0a0a0a).
+  # The selection doesn't change: comments still sit at 4.10:1 on it.
+  # Same climb towards the hair's petrol blue as the base: the hair is
+  # identical in both outfits, and comments already carry its colour.
+  bg0: "#080a0b"        # L .145
+  bg1: "#0d1113"        # L .175 C .008
+  bg2: "#131b1d"        # L .215 C .012
+  bg3: "#202d31"        # L .286 C .019 h 217
+
+  # Bronze of the bows and buckles (model-bronze, h 73). The first version
+  # used h 62, which on the model is only the shadow and read as orange.
+  # L .74 C .09 h 70 — 8.5:1 on the background. Same L as fg1, separated
+  # from it by chroma: ΔE 8.9 in the worst colour-blindness case. The
+  # model's exact bronze has less chroma (C .073) and drops that to 7.0.
+  bronze: "#d0a16b"
+
+  # Errors take the jacket's own red: the variant's only red.
+  # The base's coral sat at ΔE 4.1 from bronze under deuteranopia.
+  error: "#f05252"
+
+roles:
+  syntax:
+    keyword: bronze
+    tag: bronze
+  ui:
+    accent: bronze
+    cursor: bronze
+    border-active: bronze
